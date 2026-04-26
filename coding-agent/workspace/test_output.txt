@@ -1,0 +1,78 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.4, pytest-8.4.1, pluggy-1.5.0 -- /Users/ashwinjoshi/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/ashwinjoshi/Ashwin_Brain/Projects/agent-analysis/coding-agent/workspace
+plugins: anyio-4.9.0, asyncio-1.3.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 60 items
+
+test_tokenizer.py::TestEmptyString::test_returns_empty_list PASSED       [  1%]
+test_tokenizer.py::TestSingleWord::test_type_is_word PASSED              [  3%]
+test_tokenizer.py::TestSingleWord::test_position PASSED                  [  5%]
+test_tokenizer.py::TestSingleInteger::test_type_is_number PASSED         [  6%]
+test_tokenizer.py::TestDecimalNumber::test_decimal_recognised PASSED     [  8%]
+test_tokenizer.py::TestDecimalNumber::test_decimal_in_sentence PASSED    [ 10%]
+test_tokenizer.py::TestCommaNumber::test_thousands_separator PASSED      [ 11%]
+test_tokenizer.py::TestCommaNumber::test_comma_decimal PASSED            [ 13%]
+test_tokenizer.py::TestSimpleSentence::test_hello_world PASSED           [ 15%]
+test_tokenizer.py::TestSimpleSentence::test_word_count PASSED            [ 16%]
+test_tokenizer.py::TestContractionDont::test_type_is_contraction PASSED  [ 18%]
+test_tokenizer.py::TestContractionDont::test_inside_sentence PASSED      [ 20%]
+test_tokenizer.py::TestContractionIts::test_its PASSED                   [ 21%]
+test_tokenizer.py::TestContractionTheyll::test_theyll PASSED             [ 23%]
+test_tokenizer.py::TestCurlyApostrophe::test_oclock_curly PASSED         [ 25%]
+test_tokenizer.py::TestCurlyApostrophe::test_dont_curly PASSED           [ 26%]
+test_tokenizer.py::TestHyphenatedWellKnown::test_type_is_hyphenated PASSED [ 28%]
+test_tokenizer.py::TestHyphenatedMultiPart::test_state_of_the_art PASSED [ 30%]
+test_tokenizer.py::TestMixedContraction::test_full_sentence PASSED       [ 31%]
+test_tokenizer.py::TestMixedContraction::test_multiple_contractions PASSED [ 33%]
+test_tokenizer.py::TestMixedHyphenated::test_hyphen_in_sentence PASSED   [ 35%]
+test_tokenizer.py::TestUnicodeCyrillic::test_cyrillic_word PASSED        [ 36%]
+test_tokenizer.py::TestUnicodeCyrillic::test_cyrillic_sentence PASSED    [ 38%]
+test_tokenizer.py::TestUnicodeJapanese::test_hiragana PASSED             [ 40%]
+test_tokenizer.py::TestUnicodeHyphenated::test_jean_francois PASSED      [ 41%]
+test_tokenizer.py::TestWhitespaceOnly::test_single_space PASSED          [ 43%]
+test_tokenizer.py::TestWhitespaceOnly::test_all_whitespace PASSED        [ 45%]
+test_tokenizer.py::TestMixedWhitespace::test_multiple_whitespace_collapsed PASSED [ 46%]
+test_tokenizer.py::TestMixedWhitespace::test_newlines PASSED             [ 48%]
+test_tokenizer.py::TestPunctuationOnly::test_period PASSED               [ 50%]
+test_tokenizer.py::TestPunctuationOnly::test_multiple_punct PASSED       [ 51%]
+test_tokenizer.py::TestPunctuationOnly::test_ellipsis PASSED             [ 53%]
+test_tokenizer.py::TestTokenPositions::test_positions_hello_world PASSED [ 55%]
+test_tokenizer.py::TestTokenPositions::test_positions_with_unicode PASSED [ 56%]
+test_tokenizer.py::TestContiguousCoverage::test_simple_sentence PASSED   [ 58%]
+test_tokenizer.py::TestContiguousCoverage::test_contractions PASSED      [ 60%]
+test_tokenizer.py::TestContiguousCoverage::test_hyphenated PASSED        [ 61%]
+test_tokenizer.py::TestContiguousCoverage::test_unicode PASSED           [ 63%]
+test_tokenizer.py::TestContiguousCoverage::test_numbers_and_words PASSED [ 65%]
+test_tokenizer.py::TestNumbersMixedWithWords::test_word_number_word PASSED [ 66%]
+test_tokenizer.py::TestNumbersMixedWithWords::test_number_at_start PASSED [ 68%]
+test_tokenizer.py::TestSentenceEndPunctuation::test_period_at_end PASSED [ 70%]
+test_tokenizer.py::TestSentenceEndPunctuation::test_question_mark PASSED [ 71%]
+test_tokenizer.py::TestSentenceEndPunctuation::test_exclamation PASSED   [ 73%]
+test_tokenizer.py::TestTokenizeNoWhitespace::test_no_whitespace_tokens PASSED [ 75%]
+test_tokenizer.py::TestTokenizeNoWhitespace::test_correct_count PASSED   [ 76%]
+test_tokenizer.py::TestWordsHelper::test_words_only PASSED               [ 78%]
+test_tokenizer.py::TestWordsHelper::test_words_includes_contractions PASSED [ 80%]
+test_tokenizer.py::TestWordsHelper::test_words_includes_hyphenated PASSED [ 81%]
+test_tokenizer.py::TestWordsHelper::test_words_excludes_numbers_and_punct PASSED [ 83%]
+test_tokenizer.py::TestNumbersHelper::test_extract_numbers PASSED        [ 85%]
+test_tokenizer.py::TestNumbersHelper::test_decimal_extraction PASSED     [ 86%]
+test_tokenizer.py::TestNumbersHelper::test_no_numbers PASSED             [ 88%]
+test_tokenizer.py::TestTypeError::test_integer_raises PASSED             [ 90%]
+test_tokenizer.py::TestTypeError::test_none_raises PASSED                [ 91%]
+test_tokenizer.py::TestTypeError::test_list_raises PASSED                [ 93%]
+test_tokenizer.py::TestEmoji::test_emoji_tokenised PASSED                [ 95%]
+test_tokenizer.py::TestEmoji::test_coverage_with_emoji PASSED            [ 96%]
+test_tokenizer.py::TestComplexRealWorld::test_real_sentence FAILED       [ 98%]
+test_tokenizer.py::TestComplexRealWorld::test_technical_string PASSED    [100%]
+
+=================================== FAILURES ===================================
+___________________ TestComplexRealWorld.test_real_sentence ____________________
+test_tokenizer.py:572: in test_real_sentence
+    assert type_map["2025"]              == TokenType.NUMBER
+           ^^^^^^^^^^^^^^^^
+E   KeyError: '2025'
+=========================== short test summary info ============================
+FAILED test_tokenizer.py::TestComplexRealWorld::test_real_sentence - KeyError...
+========================= 1 failed, 59 passed in 0.04s =========================

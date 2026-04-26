@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Secrets / environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+npm-debug.log*
+yarn-error.log*
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+.hypothesis/
+.tox/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Git worktrees
+.worktrees/
+
+# Logs
+*.log
+logs/
+
+# Type checking / lint caches
+.mypy_cache/
+.ruff_cache/
+
+# Agent workspace cache
+coding-agent/workspace/__pycache__/
+coding-agent/workspace/.pytest_cache/
+
+# Generated image (SVG is source of truth)
+thumbnail.png
